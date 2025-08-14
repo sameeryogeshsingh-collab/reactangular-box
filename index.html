@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Surface Area Calculator</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      height: 100vh; /* Full screen height */
+      display: flex;
+      justify-content: center; /* Horizontal center */
+      align-items: center;     /* Vertical center */
+      background-color: #f9f9f9;
+      background:url(download.jpg);
+    }
+
+    .container {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0px 4px 8px rgba(0,0,0,0.1);
+      text-align: center;
+      width: 300px;
+    }
+
+    label, input {
+      display: block;
+      width: 100%;
+      margin: 10px 0;
+    }
+
+    input {
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+    }
+
+    button {
+      margin-top: 15px;
+      background-color: rgb(78, 78, 146);
+      padding: 10px;
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      border-radius: 5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>Surface Area of a Rectangular Box</h2>
+
+    <label for="length">Length:</label>
+    <input type="number" id="length" placeholder="Enter length" required>
+
+    <label for="width">Width:</label>
+    <input type="number" id="width" placeholder="Enter width" required>
+
+    <label for="height">height:</label>
+    <input type="number" id="height"placeholder="Enter height"required>
+    
+    <button onclick="calculateSurfaceArea()">Calculate</button>
+
+    <h3 id="result"></h3>
+  </div>
+
+  <script>
+    function calculateSurfaceArea() {
+      const length = parseFloat(document.getElementById("length").value);
+      const width = parseFloat(document.getElementById("width").value);
+      const height = parseFloat(document.getElementById("height").value);
+
+      if (isNaN(length) || isNaN(width) || isNaN(height)) {
+        alert("Please enter valid numbers for all dimensions.");
+        return;
+      }
+
+      const surfaceArea = 2 * (length * width + length * height + width * height);
+      document.getElementById("result").innerText = "Surface Area: " + surfaceArea.toFixed(2);
+    }
+  </script>
+
+</body>
+</html>
